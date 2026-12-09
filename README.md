@@ -1,42 +1,113 @@
-# Car Rental Management System (Group 2)
+ 
+<div align="center">
 
-C# Windows Forms (.NET 8) + SQL Server (LocalDB / Express). Design: same style as the Login + Dashboard of Car1.
+# 🚗 CAR RENTAL MANAGEMENT SYSTEM
 
-## How to run
-1. Open `CarRentalManagementSystem.csproj` in Visual Studio 2022 (workload ".NET desktop development").
-2. Press **F5**. On the first start the program creates the database `CarRentalMgmtDB` and the sample data
-   from `Database\CarRentalDB.sql` (you can also run this script yourself in SSMS = the "SQL script" deliverable).
-3. If your SQL Server is not LocalDB, change the server name in `DatabaseHelper.cs` (`BuildConnectionString`).
+### Smart • Simple • Organized
 
-## Logins (passwords are stored as PBKDF2 hashes)
-| Username | Password | Role |
-|---|---|---|
-| Group4 | 6849 | Administrator (everything) |
-| agent | Agent@123 | Booking Agent (customers, bookings, rentals, returns, reports; cars read-only) |
-| accountant | Account@123 | Accountant (payments, maintenance, insurance, reports) |
+A desktop application for managing car rental operations.
 
-## Requirements checklist
-- 13 related tables with PK/FK/CHECK/UNIQUE: see `Docs\ERD.png`
-- Secure login, 3 roles, lock-out after 5 wrong passwords
-- CRUD + search + validation on cars, customers, bookings, maintenance, insurance, users; rentals, returns, payments follow business rules
-- OOP: `AppUser` -> 3 role classes, `Person` -> `Customer`, `ModuleForm` -> 9 screens (each has its own .Designer.cs), `BaseRepository` -> 14 repositories, services = business logic
-- Data-access layer (`Data\`) - no SQL inside form buttons
-- Reports (DataGridView + Print Preview + Print + CSV): available cars, active rentals, revenue per car, overdue returns,
-  customer history (+ bonus: monthly revenue, reminders). Printable documents: rental contract, final invoice, payment receipt
-- Diagrams: `Docs\ERD.png`, `Docs\UseCase.png`, `Docs\ClassDiagram.png`
+**C# | .NET 8 | Windows Forms | SQL Server**
 
-## Bonus features
-Reminders bell (insurance, maintenance, overdue cars, licence expiry), transactions (issue/return all-or-nothing),
-blacklist enforcement, availability check, late/fuel/damage charges, deposit applied/refund, audit log, database backup,
-settings table (late-fee multiplier...), account lock-out, CSV export, revenue chart.
+![C#](https://img.shields.io/badge/C%23-Programming-512BD4?style=for-the-badge&logo=csharp&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-8-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![Windows Forms](https://img.shields.io/badge/Windows%20Forms-Desktop%20App-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-Database-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
 
-## Group work division (6 members)
-1 Login/Users/Audit/Backup  2 Cars + Categories  3 Customers + Blacklist  4 Bookings + availability
-5 Rentals + Returns + invoice  6 Payments + Maintenance + Insurance + Reports
+</div>
 
-## Visual Studio Designer
-Every form has a `.Designer.cs` file, so you can open it in the Designer and move / resize / recolour controls:
-LoginForm, DashboardForm (sidebar buttons included), CarsForm, CustomersForm, BookingsForm, RentalsForm, ReturnsForm,
-PaymentsForm, MaintenanceForm, InsuranceForm, UsersForm, ReportsForm, RemindersForm, AuditLogForm.
-The behaviour (save, search, validation) is in the matching `.cs` file and in the base class `UI\ModuleForm.cs`.
-Tip: build the project once (Ctrl+Shift+B) before opening a form in the Designer.
+---
+
+## 📖 About the Project
+
+**Car Rental Management System** is a desktop application designed to make car rental operations easier, faster, and more organized.
+
+The system provides a centralized platform to manage vehicles, customers, bookings, rentals, payments, and reports through a user-friendly interface.
+
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| 🔐 Authentication | User login and access control |
+| 📊 Dashboard | Overview of system activities |
+| 🚘 Cars | Manage vehicle information |
+| 👥 Customers | Manage customer records |
+| 📅 Bookings | Organize car reservations |
+| 🔑 Rentals & Returns | Manage rental transactions |
+| 💳 Payments | Track payment records |
+| 📈 Reports | View management reports |
+| 👤 User Roles | Access based on user roles |
+
+## 🛠️ Technologies Used
+
+- **C#** – Main programming language
+- **.NET 8** – Application framework
+- **Windows Forms** – Desktop user interface
+- **SQL Server** – Database management
+- **SQL Server LocalDB** – Local database connection
+
+## 👥 User Roles
+
+- **Administrator:** Full system access.
+- **Booking Agent:** Customer, booking, rental, and return management.
+- **Accountant:** Payment, maintenance, insurance, and report management.
+
+## 🗄️ Database
+
+| Setting | Value |
+|---|---|
+| Database | `CarRentalMgmtDB` |
+| Database System | SQL Server LocalDB |
+| Connection File | `DatabaseHelper.cs` |
+
+## 🚀 Getting Started
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/huda-saed/Car-Rental-Management-System.git
+```
+
+**2. Open the project**
+
+Open the solution file using Visual Studio.
+
+**3. Check requirements**
+
+Make sure .NET 8 and SQL Server LocalDB are installed.
+
+**4. Configure the database**
+
+Check the connection settings in `DatabaseHelper.cs`.
+
+**5. Build and Run**
+
+Build the solution and start the application.
+
+## 🔒 Security
+
+- No login passwords are published in this repository.
+- Keep private credentials out of source code and GitHub.
+- Configure secure credentials before using the application.
+
+## 👩‍💻 Developer
+
+<div align="center">
+
+### Huda Saed Osman
+
+**ICT Student**
+
+[![GitHub](https://img.shields.io/badge/GitHub-Huda--saed-181717?style=for-the-badge&logo=github)](https://github.com/Huda-saed)
+
+</div>
+
+---
+
+<div align="center">
+
+**Car Rental Management System**
+
+*Developed for academic and learning purposes.*
+
+</div>
