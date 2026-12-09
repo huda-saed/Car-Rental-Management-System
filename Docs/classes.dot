@@ -1,0 +1,35 @@
+digraph CD {
+  rankdir=BT; fontname="Helvetica"; nodesep=0.35; ranksep=0.8;
+  node [shape=record fontname="Helvetica" fontsize=9 style=filled fillcolor="#F8FAFC" color="#475569"];
+  edge [fontname="Helvetica" fontsize=8 color="#475569"];
+  AppUser [label="{«abstract»\nAppUser|+UserId, Username, FullName\l|+RoleName \{abstract\}\l+CanAccess(module) \{abstract\}\l+CanEdit(module)\l+Create(...) : AppUser\l}"];
+  AdministratorUser [label="{AdministratorUser|+CanAccess() = all\l}"];
+  BookingAgentUser [label="{BookingAgentUser|+CanAccess()\l+CanEdit() (cars read-only)\l}"];
+  AccountantUser [label="{AccountantUser|+CanAccess()\l}"];
+  AdministratorUser -> AppUser [arrowhead=empty]; BookingAgentUser -> AppUser [arrowhead=empty]; AccountantUser -> AppUser [arrowhead=empty];
+  Person [label="{«abstract»\nPerson|-fullName, -phone\l+Email, Address\l|+Validate()\l}"];
+  Customer [label="{Customer|+IdNumber, LicenceNumber\l+LicenceExpiry, IsBlacklisted\l|+Validate() «override»\l+ValidateForRegistration()\l}"];
+  Customer -> Person [arrowhead=empty];
+  Car [label="{Car|+PlateNumber, Make, Model\l+Year, DailyRate, Status\l|+Validate()\l+ValidateStatusChange()\l}"];
+  Booking [label="{Booking|+PickupDate, ReturnDate\l+TotalDays, TotalAmount\l|+Validate(isNew)\l}"];
+  BaseRepository [label="{«abstract»\nBaseRepository|#Query(), Execute(), Scalar()\l#Guard()\l}"];
+  CarRepository [label="{CarRepository|+Search(), Insert(), Update(), Delete()\l}"];
+  CustomerRepository [label="{CustomerRepository|...\l}"]; BookingRepository [label="{BookingRepository|+AvailableCars()\l}"];
+  PaymentRepository [label="{PaymentRepository|...\l}"]; ReportRepository [label="{ReportRepository|...\l}"];
+  CarRepository -> BaseRepository [arrowhead=empty]; CustomerRepository -> BaseRepository [arrowhead=empty];
+  BookingRepository -> BaseRepository [arrowhead=empty]; PaymentRepository -> BaseRepository [arrowhead=empty]; ReportRepository -> BaseRepository [arrowhead=empty];
+  BookingService [label="{BookingService|+Create(), Update(), Delete()\l}"]; RentalService [label="{RentalService|+Issue()\l}"];
+  ReturnService [label="{ReturnService|+Calculate(), Complete()\l}"]; AuthService [label="{AuthService|+Login()\l}"];
+  BookingService -> BookingRepository [arrowhead=vee style=dashed]; BookingService -> Booking [arrowhead=vee style=dashed];
+  RentalService -> BookingRepository [arrowhead=vee style=dashed]; ReturnService -> PaymentRepository [arrowhead=vee style=dashed];
+  AuthService -> AppUser [arrowhead=vee style=dashed];
+  ModuleForm [label="{«abstract»\nModuleForm : Form|#AddText(), AddCombo(), AddDate()\l|#LoadTable() \{abstract\}\l#FillEditor() \{abstract\}\l#OnAdd(), OnUpdate(), OnDelete()\l}"];
+  CarsForm [label="{CarsForm|}"]; CustomersForm [label="{CustomersForm|}"]; BookingsForm [label="{BookingsForm|}"];
+  RentalsForm [label="{RentalsForm|}"]; ReturnsForm [label="{ReturnsForm|}"]; PaymentsForm [label="{PaymentsForm|}"];
+  MaintenanceForm [label="{MaintenanceForm|}"]; InsuranceForm [label="{InsuranceForm|}"]; UsersForm [label="{UsersForm|}"];
+  CarsForm -> ModuleForm [arrowhead=empty]; CustomersForm -> ModuleForm [arrowhead=empty]; BookingsForm -> ModuleForm [arrowhead=empty];
+  RentalsForm -> ModuleForm [arrowhead=empty]; ReturnsForm -> ModuleForm [arrowhead=empty]; PaymentsForm -> ModuleForm [arrowhead=empty];
+  MaintenanceForm -> ModuleForm [arrowhead=empty]; InsuranceForm -> ModuleForm [arrowhead=empty]; UsersForm -> ModuleForm [arrowhead=empty];
+  CarsForm -> CarRepository [arrowhead=vee style=dashed]; BookingsForm -> BookingService [arrowhead=vee style=dashed];
+  RentalsForm -> RentalService [arrowhead=vee style=dashed]; ReturnsForm -> ReturnService [arrowhead=vee style=dashed];
+}

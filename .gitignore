@@ -1,0 +1,17 @@
+
+# Build files
+bin/
+obj/
+.vs/
+
+# Personal Visual Studio files
+*.user
+*.suo
+
+# Passwords and secrets
+.env
+.env.*
+secrets.json
+secrets.*.json
+*.pfx
+*.key
